@@ -21,7 +21,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/smoking-rainbow-cocktail-service.webp">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
@@ -48,6 +49,7 @@
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="top">
@@ -58,9 +60,9 @@
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#how">How it works</a>
+      <a href="#signature">Signature serves</a>
       <a href="#gallery">Gallery</a>
-      <a href="#about">About</a>
+      <a href="#about">Our story</a>
       <a href="#careers">Careers</a>
       <a href="#book" class="btn btn-sm btn-wine">Book your date</a>
     </nav>
@@ -74,12 +76,17 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
+  <div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="pill"><span class="dot"></span> 2027 is almost full – book now</p>
-      <h1>Any event.<br><em>Anytime.</em><br>Anywhere.</h1>
-      <p class="lead">Premium mobile bars, uniformed bartenders, mixologists and waitresses for weddings, celebrations and corporate events. Based in <strong>Makhado, Limpopo</strong> – we travel to you.</p>
-      <div class="hero-cta">
+      <p class="kicker load-in" style="--d:.1s"><span class="line"></span> Makhado · Limpopo · We travel to you</p>
+      <h1>
+        <span class="mask"><span class="load-up" style="--d:.2s">Any event.</span></span>
+        <span class="mask"><span class="load-up" style="--d:.35s"><em>Anytime.</em></span></span>
+        <span class="mask"><span class="load-up" style="--d:.5s">Anywhere.</span></span>
+      </h1>
+      <p class="lead load-in" style="--d:.75s">Beautiful mobile bars, uniformed bartenders, mixologists and waitresses for weddings, celebrations and corporate events. We bring the bar – you bring the guests.</p>
+      <div class="hero-cta load-in" style="--d:.9s">
         <a class="btn btn-wine" href="https://wa.me/27716368014?text=Hi%20Manakedy%2C%20I%27d%20like%20a%20quote%20for%20my%20event." target="_blank" rel="noopener">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#i-wa"/></svg> WhatsApp for prices
         </a>
@@ -87,17 +94,29 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#i-phone"/></svg> 071 636 8014
         </a>
       </div>
-      <ul class="hero-points">
-        <li>We come</li><li>We set up</li><li>We serve</li><li>We clean up</li>
-      </ul>
+      <div class="hero-note load-in" style="--d:1.05s">
+        <span class="pulse-dot"></span>
+        <p><strong>2027 is almost full.</strong> Book your date before it’s gone.</p>
+      </div>
     </div>
-    <div class="hero-collage" aria-hidden="true">
-      <figure class="c c1"><img src="assets/img/smoking-rainbow-cocktail-service.jpg" alt="" fetchpriority="high"></figure>
-      <figure class="c c2"><img src="assets/img/team-wedding-line.jpg" alt=""></figure>
-      <figure class="c c3"><img src="assets/img/smoking-cocktails-duo.jpg" alt=""></figure>
-      <div class="badge-round"><span>If it's<br>not clean,<br>it's not<br><em>mine</em></span></div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="arch-frame load-in" style="--d:.3s">
+        <div class="arch-outline"></div>
+        <div class="arch arch-main" data-parallax="0.06"><img src="assets/img/smoking-rainbow-cocktail-service.webp" alt="" fetchpriority="high"></div>
+      </div>
+      <div class="orb orb-1 load-in" style="--d:.6s" data-parallax="-0.08"><img src="assets/img/smoking-cocktails-duo.webp" alt=""></div>
+      <div class="orb orb-2 load-in" style="--d:.75s" data-parallax="0.1"><img src="assets/img/team-wedding-line.webp" alt=""></div>
+      <div class="spin-badge load-in" style="--d:.9s">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+          <text><textPath href="#circ" textLength="472">ANY EVENT ✦ ANYTIME ✦ ANYWHERE ✦ </textPath></text>
+        </svg>
+        <img src="assets/img/logo-mark-light.png" alt="">
+      </div>
     </div>
   </div>
+  <a href="#intro" class="scroll-cue" aria-label="Scroll down"><span></span></a>
 </section>
 
 <!-- ============ MARQUEE ============ -->
@@ -108,19 +127,19 @@
   </div>
 </div>
 
-<!-- ============ INTRO / STATS ============ -->
-<section class="intro">
+<!-- ============ INTRO ============ -->
+<section class="intro" id="intro">
   <div class="wrap intro-grid">
     <div>
-      <p class="eyebrow">No stress. No running around. No bottles everywhere.</p>
-      <h2>You host. <em>We handle the bar.</em></h2>
+      <p class="eyebrow">No stress · No running around · No bottles everywhere</p>
+      <h2>You host.<br><em>We handle the bar.</em></h2>
     </div>
     <div class="intro-copy">
-      <p>From the first bottle on the shelf to the last glass washed, Manakedy takes the whole bar off your hands. Our crews arrive in full uniform, build a bar your guests will photograph, pour with skill and style, and leave your venue spotless. All you have to do is enjoy your day.</p>
+      <p>From the first bottle on the shelf to the last glass washed, Manakedy takes the whole bar off your hands. Our crews arrive in full uniform, build a bar your guests will photograph, pour with skill and style – and leave your venue spotless.</p>
       <ul class="stats">
-        <li><strong>3 yrs</strong><span>of the brand &amp; growing</span></li>
-        <li><strong>10+</strong><span>crew for big events</span></li>
-        <li><strong>100%</strong><span>set-up to clean-up</span></li>
+        <li><strong><span data-count="3">3</span> yrs</strong><span>of the brand &amp; growing</span></li>
+        <li><strong><span data-count="10">10</span>+</strong><span>crew for big events</span></li>
+        <li><strong><span data-count="100">100</span>%</strong><span>set-up to clean-up</span></li>
       </ul>
     </div>
   </div>
@@ -129,61 +148,93 @@
 <!-- ============ SERVICES ============ -->
 <section class="services" id="services">
   <div class="wrap">
-    <header class="sec-head">
+    <header class="sec-head center">
       <p class="eyebrow">What we do</p>
       <h2>Everything your bar <em>needs</em></h2>
-      <p>Mix and match the services below – every package is built around your event, your guest count and your venue.</p>
+      <div class="ornament" aria-hidden="true"><span></span>✦<span></span></div>
+      <p>Mix and match – every package is built around your event, your guest count and your venue.</p>
     </header>
 
     <div class="svc-grid">
       <article class="svc">
-        <div class="svc-img"><img src="assets/img/bar-setup-branded.jpg" alt="Black arched Manakedy mobile bar with artificial-grass counter, stocked shelves and BAR lettering" loading="lazy"></div>
+        <div class="svc-img"><img src="assets/img/bar-setup-branded.webp" alt="Black arched Manakedy mobile bar with artificial-grass counter, stocked shelves and BAR lettering" loading="lazy"></div>
         <div class="svc-body">
           <span class="num">01</span>
           <h3>Mobile bar setups</h3>
-          <p>Our signature black arched bar units with grass-top counters, stocked shelving and custom signage – built on site and styled to match your event.</p>
+          <p>Our signature black arched bar units with grass-top counters, stocked shelving and custom signage – built on site and styled to your event.</p>
         </div>
       </article>
       <article class="svc">
-        <div class="svc-img"><img src="assets/img/mixologist-at-work.jpg" alt="Gloved Manakedy mixologist working in front of a fully stocked bar" loading="lazy"></div>
+        <div class="svc-img"><img src="assets/img/mixologist-at-work.webp" alt="Gloved Manakedy mixologist working in front of a fully stocked bar" loading="lazy"></div>
         <div class="svc-body">
           <span class="num">02</span>
           <h3>Bartenders &amp; mixologists</h3>
-          <p>Professional, uniformed, numbered crew who pour fast, look sharp and keep the bar moving – from a small private party to a full wedding marquee.</p>
+          <p>Professional, uniformed, numbered crew who pour fast, look sharp and keep the bar moving – from an intimate party to a full wedding marquee.</p>
         </div>
       </article>
       <article class="svc">
-        <div class="svc-img"><img src="assets/img/smoking-cocktail-platter.jpg" alt="Platter of layered cocktails and shooters surrounded by dry-ice smoke" loading="lazy"></div>
+        <div class="svc-img"><img src="assets/img/smoking-cocktail-platter.webp" alt="Platter of layered cocktails and shooters surrounded by dry-ice smoke" loading="lazy"></div>
         <div class="svc-body">
           <span class="num">03</span>
           <h3>Signature smoking cocktails</h3>
-          <p>Layered rainbow cocktails, mocktails and shooters served on dry-ice “smoke” trays – the moment every guest pulls out their phone.</p>
+          <p>Layered rainbow cocktails, mocktails and shooters served on dry-ice “smoke” trays – the moment every guest reaches for their phone.</p>
         </div>
       </article>
       <article class="svc">
-        <div class="svc-img"><img src="assets/img/waitresses-trays.jpg" alt="Manakedy waitresses in aprons carrying trays of layered drinks" loading="lazy"></div>
+        <div class="svc-img"><img src="assets/img/waitresses-trays.webp" alt="Manakedy waitresses in aprons carrying trays of layered drinks" loading="lazy"></div>
         <div class="svc-body">
           <span class="num">04</span>
           <h3>Waitresses &amp; table service</h3>
-          <p><em>Manakedy Waitresses &amp; Bartenders – leading with love.</em> Welcome drinks, tray service and table service so no guest ever waits for a glass.</p>
+          <p><em>Manakedy Waitresses &amp; Bartenders – leading with love.</em> Welcome drinks, tray and table service so no guest ever waits for a glass.</p>
         </div>
       </article>
       <article class="svc">
-        <div class="svc-img"><img src="assets/img/shooters.jpg" alt="Row of layered shooters with lime wedges in front of stacked energy drink cans" loading="lazy"></div>
+        <div class="svc-img"><img src="assets/img/shooters.webp" alt="Row of layered shooters with lime wedges in front of stacked energy drink cans" loading="lazy"></div>
         <div class="svc-body">
           <span class="num">05</span>
           <h3>Shooters &amp; party drinks</h3>
-          <p>Layered shooters, mixed drinks and crowd favourites to keep the energy up once the dance floor opens.</p>
+          <p>Layered shooters, mixed drinks and crowd favourites to keep the energy high once the dance floor opens.</p>
         </div>
       </article>
       <article class="svc">
-        <div class="svc-img"><img src="assets/img/wedding-table-service.jpg" alt="Bartender serving bottled water to the bridal table at a wedding" loading="lazy"></div>
+        <div class="svc-img"><img src="assets/img/wedding-table-service.webp" alt="Bartender serving bottled water to the bridal table at a wedding" loading="lazy"></div>
         <div class="svc-body">
           <span class="num">06</span>
           <h3>Set-up to clean-up</h3>
           <p>We arrive early, build, serve all event long, then pack down and clean up. <strong>If it's not clean, it's not ours.</strong></p>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE SERVES ============ -->
+<section class="signature" id="signature">
+  <div class="smoke smoke-soft" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <header class="sec-head center light">
+      <p class="eyebrow">Street-famous bartenders</p>
+      <h2>Signature <em>serves</em></h2>
+      <div class="ornament" aria-hidden="true"><span></span>✦<span></span></div>
+      <p>Rainbow layers, fresh fruit, smoke rolling off the tray. We treat every glass like it's going on Instagram – because it usually does.</p>
+    </header>
+    <div class="arches">
+      <figure class="arch-card">
+        <div class="arch"><img src="assets/img/smoking-spritzer.webp" alt="Sparkling spritzer upturned into a smoking gin glass" loading="lazy"></div>
+        <figcaption><span>No. 01</span>Smoke &amp; Sparkle</figcaption>
+      </figure>
+      <figure class="arch-card">
+        <div class="arch"><img src="assets/img/layered-cocktails-trio.webp" alt="Three layered cocktails with curly straws" loading="lazy"></div>
+        <figcaption><span>No. 02</span>Rainbow Layers</figcaption>
+      </figure>
+      <figure class="arch-card">
+        <div class="arch"><img src="assets/img/smoking-cocktails-duo.webp" alt="Two layered cocktails on a cloud of dry-ice smoke" loading="lazy"></div>
+        <figcaption><span>No. 03</span>Dry-Ice Theatre</figcaption>
+      </figure>
+      <figure class="arch-card">
+        <div class="arch"><img src="assets/img/cocktails-tray-guest.webp" alt="Sunset-layered cocktails on a tray on a grass-top bar" loading="lazy"></div>
+        <figcaption><span>No. 04</span>Sunset Serves</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -197,22 +248,22 @@
     </header>
     <ol class="steps">
       <li>
-        <span class="step-n">1</span>
+        <span class="step-n">I</span>
         <h3>Send us your date</h3>
         <p>WhatsApp or call <a href="tel:+27716368014">071 636 8014</a> with your date, venue and guest count.</p>
       </li>
       <li>
-        <span class="step-n">2</span>
+        <span class="step-n">II</span>
         <h3>Get your quote</h3>
         <p>We put together a package and price that fits your event – bar, crew and drinks service.</p>
       </li>
       <li>
-        <span class="step-n">3</span>
+        <span class="step-n">III</span>
         <h3>Lock it in</h3>
         <p>Dates fill up fast – once you confirm, your date is reserved for the Manakedy crew.</p>
       </li>
       <li>
-        <span class="step-n">4</span>
+        <span class="step-n">IV</span>
         <h3>Enjoy your day</h3>
         <p>We arrive, build the bar, serve your guests and leave the place spotless.</p>
       </li>
@@ -220,52 +271,61 @@
   </div>
 </section>
 
-<!-- ============ SIGNATURE BAND ============ -->
-<section class="signature">
-  <div class="sig-img"><img src="assets/img/rainbow-cocktail-bokeh.jpg" alt="Layered rainbow cocktail on a grass-top bar with bartenders blurred behind" loading="lazy"></div>
-  <div class="sig-copy">
-    <p class="eyebrow">Street-famous bartenders</p>
-    <h2>Drinks your guests <em>will talk about</em></h2>
-    <p>Rainbow layers, fresh fruit garnishes, smoke rolling off the tray. We treat every glass like it's going on the 'gram – because it usually does.</p>
-    <a class="btn btn-wine" href="#gallery">See the drinks</a>
+<!-- ============ THE LOOK ============ -->
+<section class="look">
+  <div class="look-bg"><img src="assets/img/team-lineup.webp" alt="Manakedy bartenders in matching waistcoats and ties lined up in front of a jewellery display" loading="lazy"></div>
+  <div class="wrap look-inner">
+    <div class="look-copy">
+      <p class="eyebrow">The Manakedy look</p>
+      <h2>Sharp. Numbered.<br><em>Unmistakable.</em></h2>
+      <p>Your guests notice the crew before they taste a drink. Every Manakedy bartender arrives in a black waistcoat, crisp white shirt and tie, with a numbered badge – working as one team, connected by headset, from the first pour to the last.</p>
+      <ul class="look-list">
+        <li>Matching branded uniforms</li>
+        <li>Numbered, accountable crew</li>
+        <li>Headset-coordinated service</li>
+        <li>Spotless from start to finish</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- ============ GALLERY ============ -->
 <section class="gallery" id="gallery">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow">Our work</p>
-      <h2>From the <em>bar</em> to the dance floor</h2>
+    <header class="sec-head gallery-head">
+      <div>
+        <p class="eyebrow">Our work</p>
+        <h2>From the <em>bar</em> to the dance floor</h2>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filter gallery">
+        <button class="on" data-f="all" role="tab" aria-selected="true">All</button>
+        <button data-f="drinks" role="tab" aria-selected="false">Drinks</button>
+        <button data-f="bars" role="tab" aria-selected="false">Bar setups</button>
+        <button data-f="crew" role="tab" aria-selected="false">Our crew</button>
+        <button data-f="events" role="tab" aria-selected="false">Events</button>
+      </div>
     </header>
-    <div class="filters" role="tablist" aria-label="Filter gallery">
-      <button class="on" data-f="all" role="tab" aria-selected="true">All</button>
-      <button data-f="drinks" role="tab" aria-selected="false">Drinks</button>
-      <button data-f="bars" role="tab" aria-selected="false">Bar setups</button>
-      <button data-f="crew" role="tab" aria-selected="false">Our crew</button>
-      <button data-f="events" role="tab" aria-selected="false">Events</button>
-    </div>
     <div class="masonry" id="masonry">
-      <a href="assets/img/smoking-spritzer.jpg" data-c="drinks"><img src="assets/img/smoking-spritzer.jpg" alt="Spritzer bottle upturned into a smoking gin glass" loading="lazy"></a>
-      <a href="assets/img/team-mall-line.jpg" data-c="crew"><img src="assets/img/team-mall-line.jpg" alt="Line of eleven Manakedy bartenders in uniform" loading="lazy"></a>
-      <a href="assets/img/bartenders-behind-bar.jpg" data-c="bars"><img src="assets/img/bartenders-behind-bar.jpg" alt="Three smiling bartenders behind a grass-top bar" loading="lazy"></a>
-      <a href="assets/img/layered-cocktails-trio.jpg" data-c="drinks"><img src="assets/img/layered-cocktails-trio.jpg" alt="Three layered cocktails with curly straws" loading="lazy"></a>
-      <a href="assets/img/waitress-cocktail-tray.jpg" data-c="events"><img src="assets/img/waitress-cocktail-tray.jpg" alt="Waitress carrying smoking cocktails past seated guests" loading="lazy"></a>
-      <a href="assets/img/bar-crew-smiling.jpg" data-c="bars"><img src="assets/img/bar-crew-smiling.jpg" alt="Mixologist and manager in front of an arched bar unit" loading="lazy"></a>
-      <a href="assets/img/cocktails-with-garnish.jpg" data-c="drinks"><img src="assets/img/cocktails-with-garnish.jpg" alt="Layered cocktails with cucumber, orange and strawberry garnish" loading="lazy"></a>
-      <a href="assets/img/waitresses-team.jpg" data-c="crew"><img src="assets/img/waitresses-team.jpg" alt="Six Manakedy waitresses in branded aprons" loading="lazy"></a>
-      <a href="assets/img/gin-cocktail.jpg" data-c="drinks"><img src="assets/img/gin-cocktail.jpg" alt="Green and yellow gin cocktail on grass with lemonade" loading="lazy"></a>
-      <a href="assets/img/guests-with-cocktails.jpg" data-c="events"><img src="assets/img/guests-with-cocktails.jpg" alt="Guests holding layered cocktails at an outdoor celebration" loading="lazy"></a>
-      <a href="assets/img/crew-setup-shirt.jpg" data-c="bars"><img src="assets/img/crew-setup-shirt.jpg" alt="Crew in branded Manakedy shirts setting up the bar" loading="lazy"></a>
-      <a href="assets/img/team-lineup.jpg" data-c="crew"><img src="assets/img/team-lineup.jpg" alt="Manakedy bartenders lined up against a wall" loading="lazy"></a>
-      <a href="assets/img/cocktails-tray-guest.jpg" data-c="drinks"><img src="assets/img/cocktails-tray-guest.jpg" alt="Tray of sunset-layered cocktails on a grass bar" loading="lazy"></a>
-      <a href="assets/img/cocktail-station-blenders.jpg" data-c="bars"><img src="assets/img/cocktail-station-blenders.jpg" alt="Cocktail station with blenders, fresh strawberries, blueberries and lemons" loading="lazy"></a>
-      <a href="assets/img/waiter-water-service.jpg" data-c="events"><img src="assets/img/waiter-water-service.jpg" alt="Smiling waiter carrying a tray of water bottles" loading="lazy"></a>
-      <a href="assets/img/bartenders-backdrop.jpg" data-c="crew"><img src="assets/img/bartenders-backdrop.jpg" alt="Five bartenders in front of an event backdrop" loading="lazy"></a>
-      <a href="assets/img/jiggers.jpg" data-c="bars"><img src="assets/img/jiggers.jpg" alt="Row of branded jiggers on a mirrored tray in front of the bar" loading="lazy"></a>
-      <a href="assets/img/liqueur-bottles.jpg" data-c="drinks"><img src="assets/img/liqueur-bottles.jpg" alt="Liqueur bottles and a jigger on the grass bar counter" loading="lazy"></a>
-      <a href="assets/img/founder-at-bar.jpg" data-c="events"><img src="assets/img/founder-at-bar.jpg" alt="Manakedy manager at the bar with fruit display" loading="lazy"></a>    </div>
-    <p class="credit">Selected photos by Letsaka Studios.</p>
+      <a href="assets/img/smoking-spritzer.webp" data-c="drinks"><img src="assets/img/smoking-spritzer.webp" alt="Spritzer bottle upturned into a smoking gin glass" loading="lazy"></a>
+      <a href="assets/img/team-mall-line.webp" data-c="crew"><img src="assets/img/team-mall-line.webp" alt="Line of eleven Manakedy bartenders in uniform" loading="lazy"></a>
+      <a href="assets/img/bartenders-behind-bar.webp" data-c="bars"><img src="assets/img/bartenders-behind-bar.webp" alt="Three smiling bartenders behind a grass-top bar" loading="lazy"></a>
+      <a href="assets/img/layered-cocktails-trio.webp" data-c="drinks"><img src="assets/img/layered-cocktails-trio.webp" alt="Three layered cocktails with curly straws" loading="lazy"></a>
+      <a href="assets/img/waitress-cocktail-tray.webp" data-c="events"><img src="assets/img/waitress-cocktail-tray.webp" alt="Waitress carrying smoking cocktails past seated guests" loading="lazy"></a>
+      <a href="assets/img/bar-crew-smiling.webp" data-c="bars"><img src="assets/img/bar-crew-smiling.webp" alt="Mixologist and manager in front of an arched bar unit" loading="lazy"></a>
+      <a href="assets/img/cocktails-with-garnish.webp" data-c="drinks"><img src="assets/img/cocktails-with-garnish.webp" alt="Layered cocktails with cucumber, orange and strawberry garnish" loading="lazy"></a>
+      <a href="assets/img/waitresses-team.webp" data-c="crew"><img src="assets/img/waitresses-team.webp" alt="Six Manakedy waitresses in branded aprons" loading="lazy"></a>
+      <a href="assets/img/gin-cocktail.webp" data-c="drinks"><img src="assets/img/gin-cocktail.webp" alt="Green and yellow gin cocktail on grass with lemonade" loading="lazy"></a>
+      <a href="assets/img/guests-with-cocktails.webp" data-c="events"><img src="assets/img/guests-with-cocktails.webp" alt="Guests holding layered cocktails at an outdoor celebration" loading="lazy"></a>
+      <a href="assets/img/crew-setup-shirt.webp" data-c="bars"><img src="assets/img/crew-setup-shirt.webp" alt="Crew in branded Manakedy shirts setting up the bar" loading="lazy"></a>
+      <a href="assets/img/smoking-cocktail-platter.webp" data-c="drinks"><img src="assets/img/smoking-cocktail-platter.webp" alt="Platter of layered cocktails on dry-ice smoke" loading="lazy"></a>
+      <a href="assets/img/cocktail-station-blenders.webp" data-c="bars"><img src="assets/img/cocktail-station-blenders.webp" alt="Cocktail station with blenders, fresh strawberries, blueberries and lemons" loading="lazy"></a>
+      <a href="assets/img/waiter-water-service.webp" data-c="events"><img src="assets/img/waiter-water-service.webp" alt="Smiling waiter carrying a tray of water bottles" loading="lazy"></a>
+      <a href="assets/img/bartenders-backdrop.webp" data-c="crew"><img src="assets/img/bartenders-backdrop.webp" alt="Five bartenders in front of an event backdrop" loading="lazy"></a>
+      <a href="assets/img/jiggers.webp" data-c="bars"><img src="assets/img/jiggers.webp" alt="Row of branded jiggers on a mirrored tray in front of the bar" loading="lazy"></a>
+      <a href="assets/img/liqueur-bottles.webp" data-c="drinks"><img src="assets/img/liqueur-bottles.webp" alt="Liqueur bottles and a jigger on the grass bar counter" loading="lazy"></a>
+      <a href="assets/img/founder-at-bar.webp" data-c="events"><img src="assets/img/founder-at-bar.webp" alt="Manakedy manager at the bar with fruit display" loading="lazy"></a>
+    </div>
+    <p class="credit">Selected photography by Letsaka Studios.</p>
   </div>
 </section>
 
@@ -273,15 +333,16 @@
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div class="about-imgs">
-      <img class="a1" src="assets/img/team-with-founder.jpg" alt="Manakedy founder with her bartending crew in front of the bar" loading="lazy">
-      <img class="a2" src="assets/img/team-wedding-line.jpg" alt="Full Manakedy crew lined up at a wedding marquee" loading="lazy">
+      <div class="arch a1"><img src="assets/img/team-with-founder.webp" alt="Manakedy founder with her bartending crew in front of the bar" loading="lazy"></div>
+      <img class="a2" src="assets/img/bartenders-backdrop.webp" alt="Five Manakedy bartenders in uniform at an event" loading="lazy">
+      <div class="est"><span>Est.</span><strong>2023</strong><span>Makhado</span></div>
     </div>
     <div class="about-copy">
       <p class="eyebrow">Our story</p>
       <h2>Built by <em>“Manakedi, The Famous Bartender”</em></h2>
       <p>What started as one bartender with a passion for great service is now <strong>Manakedy Bartending Services</strong> – a full events brand on the road to three years, with its own bar builds, its own crews and a name people across Limpopo ask for by name.</p>
-      <p>We deliver with divine excellence. That means crisp uniforms, numbered and trained staff, beautiful bars and a simple rule everyone on the team lives by:</p>
-      <blockquote>“If it's not clean, it's not mine.”</blockquote>
+      <p>We deliver with divine excellence. That means crisp uniforms, trained staff, beautiful bars and one simple rule everyone on the team lives by:</p>
+      <blockquote>“If it's not clean,<br>it's not mine.”</blockquote>
       <ul class="ticks">
         <li>Based in Makhado, Limpopo – we travel to you</li>
         <li>Full crews of bartenders, mixologists &amp; waitresses</li>
@@ -300,7 +361,7 @@
         <p class="eyebrow">Careers &amp; youth development</p>
         <h2>Every event is a <em>classroom</em></h2>
         <p class="lead">Manakedy isn't only about great drinks – it's about creating jobs. Behind every bar we build are young people from our community learning a real trade, earning an income and wearing a uniform they're proud of.</p>
-        <p>New team members start as <strong>trainees</strong>, learning on the job next to experienced bartenders – setting up, prepping garnishes, pouring, serving and cleaning to Manakedy standards. With hard work they grow into numbered bartenders, waitresses and mixologists.</p>
+        <p>New team members start as <strong>trainees</strong>, learning on the job beside experienced bartenders – setting up, prepping garnishes, pouring, serving and cleaning to Manakedy standards. With hard work they grow into bartenders, waitresses and mixologists.</p>
 
         <ol class="ladder" aria-label="Career path at Manakedy">
           <li><span class="tag">Trainee</span><p>Learn the bar from the ground up, on real events.</p></li>
@@ -316,12 +377,9 @@
         </div>
       </div>
       <div class="careers-imgs">
-        <figure class="t1"><img src="assets/img/trainee-1.jpg" alt="Young trainee in a black Trainee t-shirt preparing the bar" loading="lazy"><figcaption>Trainee on the job</figcaption></figure>
-        <figure class="t2"><img src="assets/img/trainee-2.jpg" alt="Trainee prepping the bar counter in front of stocked shelves" loading="lazy"></figure>
-        <div class="impact">
-          <strong>Youth</strong>
-          <span>employed, trained &amp; uplifted – event after event</span>
-        </div>
+        <figure class="t1"><div class="arch"><img src="assets/img/trainee-1.webp" alt="Young trainee in a black Trainee t-shirt preparing the bar" loading="lazy"></div></figure>
+        <figure class="t2"><img src="assets/img/trainee-2.webp" alt="Trainee prepping the bar counter in front of stocked shelves" loading="lazy"><figcaption>Trainee on the job</figcaption></figure>
+        <blockquote class="impact">Today's trainees are <em>tomorrow's mixologists.</em></blockquote>
       </div>
     </div>
   </div>
@@ -329,9 +387,10 @@
 
 <!-- ============ BOOK ============ -->
 <section class="book" id="book">
+  <div class="smoke smoke-soft" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap book-grid">
     <div class="book-copy">
-      <p class="pill pill-light"><span class="dot"></span> 2027 is almost full</p>
+      <p class="eyebrow">Reserve your date</p>
       <h2>Want this bar at <em>your</em> event?</h2>
       <p>Tell us a little about your event and we'll come back with prices. The form opens WhatsApp with your details filled in – just hit send.</p>
       <ul class="contact-list">
@@ -339,9 +398,14 @@
         <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#i-wa"/></svg><div><span>WhatsApp</span><a href="https://wa.me/27716368014" target="_blank" rel="noopener">071 636 8014</a></div></li>
         <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#i-pin"/></svg><div><span>Based in</span>Makhado, Limpopo – we travel to you</div></li>
       </ul>
+      <div class="hero-note">
+        <span class="pulse-dot"></span>
+        <p><strong>2027 is almost full.</strong> Popular dates go first.</p>
+      </div>
     </div>
 
     <form class="book-form" id="bookForm" novalidate>
+      <h3 class="form-title">Request a quote</h3>
       <div class="row2">
         <label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Thandi M."></label>
         <label>Phone number<input name="phone" type="tel" required autocomplete="tel" placeholder="e.g. 082 123 4567"></label>
@@ -390,13 +454,16 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-big" aria-hidden="true">Any event. <em>Anytime.</em> Anywhere.</p>
+  </div>
   <div class="wrap footer-grid">
     <div>
       <a href="#top" class="brand">
         <img src="assets/img/logo-mark-light.png" alt="" width="44" height="37">
         <span class="brand-text">Manakedy<small>Bartending Services</small></span>
       </a>
-      <p class="tagline">Any event, anytime, anywhere.</p>
+      <p class="footer-about">Premium mobile bars, bartenders, mixologists and waitresses. Based in Makhado, Limpopo – serving events wherever you are.</p>
     </div>
     <div>
       <h4>Contact</h4>
@@ -408,7 +475,7 @@
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© <span id="year">2026</span> Manakedy Bartending Services. #anyevent #anytime #anywhere</p>
+    <p>© <span id="year">2026</span> Manakedy Bartending Services · #anyevent #anytime #anywhere</p>
     <p class="legal">Alcohol not for sale to persons under the age of 18. Enjoy responsibly.</p>
   </div>
 </footer>
@@ -421,7 +488,7 @@
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lb-close" aria-label="Close">×</button>
   <button class="lb-prev" aria-label="Previous photo">‹</button>
-  <img alt="">
+  <figure><img alt=""><figcaption></figcaption></figure>
   <button class="lb-next" aria-label="Next photo">›</button>
 </div>
 

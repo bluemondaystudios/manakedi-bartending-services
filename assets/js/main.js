@@ -1,9 +1,16 @@
 (() => {
   const WA_NUMBER = "27716368014";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Header background on scroll
+  // Header: solid on scroll, hides when scrolling down, returns when scrolling up
   const header = document.querySelector(".site-header");
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 30);
+    header.classList.toggle("hidden", y > 500 && y > lastY && !document.body.classList.contains("menu-open"));
+    lastY = y;
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -12,6 +19,7 @@
   const nav = document.getElementById("nav");
   const setNav = (open) => {
     nav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
@@ -22,31 +30,76 @@
   // Footer year
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Reveal on scroll
-  const revealEls = document.querySelectorAll(".sec-head, .svc, .steps li, .intro-grid > *, .about-grid > *, .careers-grid > *, .book-grid > *, .sig-copy");
-  if ("IntersectionObserver" in window) {
+  // Reveal on scroll (with stagger for grids)
+  const groups = [".svc-grid > *", ".arches > *", ".steps > li", ".stats > li", ".ladder > li", ".look-list > li"];
+  groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => el.style.setProperty("--rd", `${(i % 4) * 0.12}s`)));
+  const revealEls = document.querySelectorAll(
+    ".sec-head, .svc, .arch-card, .steps li, .intro-grid > *, .about-imgs, .about-copy, .careers-copy, .careers-imgs, .book-grid > *, .look-copy, .masonry a, .footer-big"
+  );
+  if ("IntersectionObserver" in window && !reduceMotion) {
     revealEls.forEach((el) => el.classList.add("reveal"));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
     revealEls.forEach((el) => io.observe(el));
   }
 
-  // Gallery filters
+  // Count-up stats
+  const counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
+        const tick = (t) => {
+          const p = Math.min(1, (t - t0) / dur);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        co.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    counters.forEach((c) => { c.textContent = "0"; co.observe(c); });
+  }
+
+  // Gentle parallax on hero art
+  const para = document.querySelectorAll("[data-parallax]");
+  if (para.length && !reduceMotion) {
+    let ticking = false;
+    const move = () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) para.forEach((el) => { el.style.translate = `0 ${y * parseFloat(el.dataset.parallax)}px`; });
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(move); ticking = true; } }, { passive: true });
+  }
+
+  // Gallery: captions + filters
   const items = [...document.querySelectorAll("#masonry a")];
+  items.forEach((a) => {
+    const cap = document.createElement("span");
+    cap.className = "cap";
+    cap.textContent = a.querySelector("img").alt;
+    a.appendChild(cap);
+  });
   document.querySelectorAll(".filters button").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".filters button").forEach((b) => { b.classList.remove("on"); b.setAttribute("aria-selected", "false"); });
       btn.classList.add("on"); btn.setAttribute("aria-selected", "true");
       const f = btn.dataset.f;
-      items.forEach((it) => it.classList.toggle("hide", f !== "all" && it.dataset.c !== f));
+      items.forEach((it) => {
+        it.classList.toggle("hide", f !== "all" && it.dataset.c !== f);
+        it.classList.add("in");
+      });
     });
   });
 
   // Lightbox
   const lb = document.getElementById("lightbox");
   const lbImg = lb.querySelector("img");
-  let idx = 0;
+  const lbCap = lb.querySelector("figcaption");
+  let idx = 0, lastFocus = null;
   const visible = () => items.filter((i) => !i.classList.contains("hide"));
   const show = (i) => {
     const list = visible();
@@ -54,26 +107,34 @@
     const a = list[idx];
     lbImg.src = a.getAttribute("href");
     lbImg.alt = a.querySelector("img").alt;
+    lbCap.textContent = `${lbImg.alt}  ·  ${idx + 1} / ${list.length}`;
   };
-  const open = (a) => { show(visible().indexOf(a)); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
+  const open = (a) => { lastFocus = a; show(visible().indexOf(a)); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
   items.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(a); }));
   lb.querySelector(".lb-close").addEventListener("click", close);
   lb.querySelector(".lb-prev").addEventListener("click", () => show(idx - 1));
   lb.querySelector(".lb-next").addEventListener("click", () => show(idx + 1));
-  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
   document.addEventListener("keydown", (e) => {
     if (lb.hidden) return;
     if (e.key === "Escape") close();
     if (e.key === "ArrowLeft") show(idx - 1);
     if (e.key === "ArrowRight") show(idx + 1);
   });
+  let touchX = null;
+  lb.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
 
   // Booking form -> WhatsApp
   const form = document.getElementById("bookForm");
   const err = document.getElementById("formErr");
-  const dateInput = form.elements.date;
-  dateInput.min = new Date().toISOString().slice(0, 10);
+  form.elements.date.min = new Date().toISOString().slice(0, 10);
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -105,7 +166,6 @@
       v("notes") ? `*Notes:* ${v("notes")}` : null,
     ].filter((l) => l !== null);
 
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-    window.open(url, "_blank", "noopener");
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
   });
 })();
