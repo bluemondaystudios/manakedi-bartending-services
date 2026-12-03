@@ -8,7 +8,7 @@ Static, one-page website for **Manakedy Bartending Services** (Makhado, Limpopo)
 index.html            – the whole site (hero, services, how it works, gallery, about, careers, booking)
 assets/css/styles.css – styles
 assets/js/main.js     – mobile menu, gallery filter + lightbox, booking form → WhatsApp
-assets/img/           – optimised photos, logo mark, favicon, social share image
+assets/img/           – optimised WebP photos, logo mark, favicon, social share image
 CNAME, robots.txt, sitemap.xml
 ```
 
