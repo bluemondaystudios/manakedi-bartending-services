@@ -75,6 +75,32 @@
     window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(move); ticking = true; } }, { passive: true });
   }
 
+  // Hero slideshow: photos glide right-to-left, one at a time, in an endless loop
+  const track = document.getElementById("heroTrack");
+  if (track && !reduceMotion) {
+    const HOLD = 3200, GLIDE = 1200;
+    let timer = null, busy = false, visible = true;
+    const step = () => {
+      if (busy || !visible || document.hidden) return;
+      const first = track.firstElementChild;
+      const shift = first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      busy = true;
+      track.style.transition = `transform ${GLIDE}ms cubic-bezier(.65,0,.35,1)`;
+      track.style.transform = `translate3d(${-shift}px,0,0)`;
+      setTimeout(() => {
+        track.style.transition = "none";
+        track.appendChild(first);
+        track.style.transform = "translate3d(0,0,0)";
+        void track.offsetWidth;
+        busy = false;
+      }, GLIDE);
+    };
+    const start = () => { if (!timer) timer = setInterval(step, HOLD + GLIDE); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(track.parentElement);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  }
+
   // Gallery: captions + filters
   const items = [...document.querySelectorAll("#masonry a")];
   items.forEach((a) => {
