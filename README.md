@@ -1,6 +1,6 @@
 # Manakedy Bartending Services – website
 
-Static, one-page website for **Manakedy Bartending Services** (Makhado, Limpopo) –
+Static, one-page website for **Manakedy Bartending Services** (Jane Furse, Limpopo) –
 *Any event, anytime, anywhere.* Domain: **manakedybartendingservices.co.za**
 
 ## Structure
