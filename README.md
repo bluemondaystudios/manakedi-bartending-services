@@ -9,11 +9,15 @@ index.html            – the whole site (hero, services, how it works, gallery,
 assets/css/styles.css – styles
 assets/js/main.js     – mobile menu, gallery filter + lightbox, booking form → WhatsApp
 assets/img/           – optimised WebP photos, logo mark, favicon, social share image
-CNAME, robots.txt, sitemap.xml
+robots.txt, sitemap.xml
 ```
 
 No build step and no server code. Upload the files to any static host
 (GitHub Pages, Netlify, Cloudflare Pages, or cPanel `public_html`).
+
+Currently published with GitHub Pages from `main`. When the custom domain
+`manakedybartendingservices.co.za` is ready, set it under **Settings → Pages →
+Custom domain** (GitHub then adds the `CNAME` file) and add the DNS records.
 
 ## Booking form
 The form doesn't need a backend: it builds a message from the fields and
