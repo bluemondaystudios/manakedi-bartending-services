@@ -101,6 +101,56 @@
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   }
 
+  // The look: crossfading slideshow with progress lines
+  const stage = document.getElementById("lookStage");
+  if (stage) {
+    const slides = [...stage.querySelectorAll(".look-slide")];
+    const lnav = document.getElementById("lookNav");
+    const dots = [...lnav.querySelectorAll("button")];
+    const count = lnav.querySelector(".look-count b");
+    const HOLD = 5200;
+    let cur = 0, t = null, inView = false;
+    lnav.style.setProperty("--look-hold", `${HOLD}ms`);
+    // warm the next photo so each fade lands on a loaded image
+    const warm = (i) => slides[i % slides.length].querySelectorAll("img").forEach((im) => { im.loading = "eager"; });
+    const go = (i) => {
+      slides[cur].classList.remove("is-on");
+      dots[cur].removeAttribute("aria-current");
+      cur = (i + slides.length) % slides.length;
+      void lnav.offsetWidth; // let the progress line restart
+      slides[cur].classList.add("is-on");
+      dots[cur].setAttribute("aria-current", "true");
+      count.textContent = String(cur + 1).padStart(2, "0");
+      warm(cur + 1);
+      if (!reduceMotion && inView) schedule();
+    };
+    const schedule = () => { clearTimeout(t); t = setTimeout(() => go(cur + 1), HOLD); };
+    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    let sx = null;
+    stage.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      lnav.classList.add("auto");
+      const run = () => {
+        const on = inView && !document.hidden;
+        lnav.classList.toggle("paused", !on);
+        clearTimeout(t);
+        if (on) go(cur); // restart the current line from zero
+      };
+      new IntersectionObserver(([e]) => {
+        inView = e.isIntersecting;
+        if (inView) warm(1);
+        run();
+      }, { threshold: 0.35 }).observe(stage);
+      document.addEventListener("visibilitychange", run);
+    }
+  }
+
   // Gallery: captions + filters
   const items = [...document.querySelectorAll("#masonry a")];
   items.forEach((a) => {
