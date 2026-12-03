@@ -391,6 +391,7 @@ legend { font-size: .8rem; font-weight: 700; color: #cfc2ba; margin-bottom: .6re
   .look-list { grid-template-columns: minmax(0, 1fr); }
   .est { width: 92px; height: 92px; left: 58%; }
   .est strong { font-size: 1.35rem; }
+  .est span { font-size: .55rem; letter-spacing: .14em; }
   .impact { position: relative; grid-column: 1 / -1; left: auto; right: auto; margin-top: -1.2rem; font-size: 1.1rem; }
   .careers-imgs { padding-bottom: 0; }
   .masonry { columns: 2; column-gap: .6rem; }
