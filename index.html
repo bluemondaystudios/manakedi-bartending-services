@@ -70,6 +70,7 @@
       <span></span><span></span><span></span>
     </button>
   </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -264,30 +265,7 @@
 
 <!-- ============ THE LOOK ============ -->
 <section class="look">
-  <div class="look-bg" id="lookStage" aria-roledescription="carousel" aria-label="The Manakedy crew at work">
-      <figure class="look-slide is-on"><img class="fill" src="assets/img/team-lineup.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/team-lineup.webp" alt="Manakedy bartenders in matching waistcoats and ties lined up in front of a jewellery display" width="1080" height="810" loading="lazy"></figure>
-      <figure class="look-slide"><img class="fill" src="assets/img/look-wedding-service.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/look-wedding-service.webp" alt="Manakedy waiter serving bottled water to guests at a wedding head table" width="788" height="1400" loading="lazy"></figure>
-      <figure class="look-slide"><img class="fill" src="assets/img/look-rainbow-cocktail.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/look-rainbow-cocktail.webp" alt="Layered rainbow cocktail on the bar with the crew behind it" width="1079" height="628" loading="lazy"></figure>
-      <figure class="look-slide"><img class="fill" src="assets/img/look-champagne-toast.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/look-champagne-toast.webp" alt="Guests in black gowns toasting at the champagne bar as a Manakedy waiter pours" width="1050" height="1400" loading="lazy"></figure>
-      <figure class="look-slide"><img class="fill" src="assets/img/look-manager-lesley.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/look-manager-lesley.webp" alt="Lesley, Manakedy manager, behind a tray of Amarula, Jägermeister and Kahlúa" width="1050" height="1400" loading="lazy"></figure>
-      <figure class="look-slide"><img class="fill" src="assets/img/look-cocktail-trio.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/look-cocktail-trio.webp" alt="Three layered cocktails with fruit garnish beside jars of lemon and blueberries" width="1079" height="628" loading="lazy"></figure>
-      <figure class="look-slide"><img class="fill" src="assets/img/look-crew-umbrellas.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/look-crew-umbrellas.webp" alt="Manakedy crew standing in line under white umbrellas before an outdoor event" width="1050" height="1400" loading="lazy"></figure>
-      <figure class="look-slide"><img class="fill" src="assets/img/look-corona-bartender.webp" alt="" loading="lazy" aria-hidden="true"><img class="pic" src="assets/img/look-corona-bartender.webp" alt="Bartender in a flat cap opening beers behind a tray of Corona and layered cocktails" width="1050" height="1400" loading="lazy"></figure>
-  </div>
-  <div class="look-nav" id="lookNav">
-    <span class="look-count"><b>01</b> / 08</span>
-    <div class="look-dots">
-        <button type="button" aria-label="Show photo 1 of 8" aria-current="true"><i></i></button>
-        <button type="button" aria-label="Show photo 2 of 8"><i></i></button>
-        <button type="button" aria-label="Show photo 3 of 8"><i></i></button>
-        <button type="button" aria-label="Show photo 4 of 8"><i></i></button>
-        <button type="button" aria-label="Show photo 5 of 8"><i></i></button>
-        <button type="button" aria-label="Show photo 6 of 8"><i></i></button>
-        <button type="button" aria-label="Show photo 7 of 8"><i></i></button>
-        <button type="button" aria-label="Show photo 8 of 8"><i></i></button>
-    </div>
-  </div>
-  <div class="wrap look-inner">
+  <div class="wrap look-grid">
     <div class="look-copy">
       <p class="eyebrow">The Manakedy look</p>
       <h2>Sharp. Numbered.<br><em>Unmistakable.</em></h2>
@@ -298,6 +276,32 @@
         <li>Headset-coordinated service</li>
         <li>Spotless from start to finish</li>
       </ul>
+    </div>
+    <div class="look-show" id="lookShow" role="region" aria-roledescription="carousel" aria-label="The Manakedy crew at work">
+      <div class="look-frame" id="lookFrame" aria-live="polite">
+          <figure class="look-slide is-on" data-cap="The crew, lined up and ready"><img src="assets/img/team-wedding-line.webp" alt="Manakedy crew lined up in uniform outside a wedding marquee" width="1050" height="1400" decoding="async"></figure>
+          <figure class="look-slide" data-cap="Head-table service"><img src="assets/img/look-wedding-service.webp" alt="Manakedy waiter serving bottled water to guests at a wedding head table" width="788" height="1051" loading="lazy" decoding="async"></figure>
+          <figure class="look-slide" data-cap="The champagne bar"><img src="assets/img/look-champagne-toast.webp" alt="Guests in black gowns toasting at the champagne bar as a Manakedy waiter pours" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+          <figure class="look-slide" data-cap="Lesley, our manager"><img src="assets/img/look-manager-lesley.webp" alt="Lesley, Manakedy manager, behind a tray of Amarula, Jägermeister and Kahlúa" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+          <figure class="look-slide" data-cap="Ready before the first guest"><img src="assets/img/look-crew-umbrellas.webp" alt="Manakedy crew standing in line under white umbrellas before an outdoor event" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+          <figure class="look-slide" data-cap="Ice-cold and poured with style"><img src="assets/img/look-corona-bartender.webp" alt="Bartender in a flat cap opening beers behind a tray of Corona and layered cocktails" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="look-bar">
+        <p class="look-cap" id="lookCap">The crew, lined up and ready</p>
+        <div class="look-ctrl">
+          <button type="button" class="look-arrow" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <span class="look-count"><b>01</b> / 06</span>
+          <button type="button" class="look-arrow" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
+      <div class="look-dots" id="lookDots">
+            <button type="button" aria-label="Photo 1 of 6" aria-current="true"><i></i></button>
+            <button type="button" aria-label="Photo 2 of 6"><i></i></button>
+            <button type="button" aria-label="Photo 3 of 6"><i></i></button>
+            <button type="button" aria-label="Photo 4 of 6"><i></i></button>
+            <button type="button" aria-label="Photo 5 of 6"><i></i></button>
+            <button type="button" aria-label="Photo 6 of 6"><i></i></button>
+      </div>
     </div>
   </div>
 </section>
@@ -321,6 +325,8 @@
     <div class="masonry" id="masonry">
       <a href="assets/img/smoking-spritzer.webp" data-c="drinks"><img src="assets/img/smoking-spritzer.webp" alt="Spritzer bottle upturned into a smoking gin glass" loading="lazy"></a>
       <a href="assets/img/team-mall-line.webp" data-c="crew"><img src="assets/img/team-mall-line.webp" alt="Line of eleven Manakedy bartenders in uniform" loading="lazy"></a>
+      <a href="assets/img/team-lineup.webp" data-c="crew"><img src="assets/img/team-lineup.webp" alt="Manakedy bartenders lined up in front of a jewellery display" loading="lazy"></a>
+      <a href="assets/img/look-rainbow-cocktail.webp" data-c="drinks"><img src="assets/img/look-rainbow-cocktail.webp" alt="Layered rainbow cocktail on the bar with the crew behind it" loading="lazy"></a>
       <a href="assets/img/bartenders-behind-bar.webp" data-c="bars"><img src="assets/img/bartenders-behind-bar.webp" alt="Three smiling bartenders behind a grass-top bar" loading="lazy"></a>
       <a href="assets/img/layered-cocktails-trio.webp" data-c="drinks"><img src="assets/img/layered-cocktails-trio.webp" alt="Three layered cocktails with curly straws" loading="lazy"></a>
       <a href="assets/img/waitress-cocktail-tray.webp" data-c="events"><img src="assets/img/waitress-cocktail-tray.webp" alt="Waitress carrying smoking cocktails past seated guests" loading="lazy"></a>
@@ -333,6 +339,7 @@
       <a href="assets/img/smoking-cocktail-platter.webp" data-c="drinks"><img src="assets/img/smoking-cocktail-platter.webp" alt="Platter of layered cocktails on dry-ice smoke" loading="lazy"></a>
       <a href="assets/img/cocktail-station-blenders.webp" data-c="bars"><img src="assets/img/cocktail-station-blenders.webp" alt="Cocktail station with blenders, fresh strawberries, blueberries and lemons" loading="lazy"></a>
       <a href="assets/img/waiter-water-service.webp" data-c="events"><img src="assets/img/waiter-water-service.webp" alt="Smiling waiter carrying a tray of water bottles" loading="lazy"></a>
+      <a href="assets/img/look-cocktail-trio.webp" data-c="drinks"><img src="assets/img/look-cocktail-trio.webp" alt="Three layered cocktails with fruit garnish beside jars of lemon and blueberries" loading="lazy"></a>
       <a href="assets/img/bartenders-backdrop.webp" data-c="crew"><img src="assets/img/bartenders-backdrop.webp" alt="Five bartenders in front of an event backdrop" loading="lazy"></a>
       <a href="assets/img/jiggers.webp" data-c="bars"><img src="assets/img/jiggers.webp" alt="Row of branded jiggers on a mirrored tray in front of the bar" loading="lazy"></a>
       <a href="assets/img/liqueur-bottles.webp" data-c="drinks"><img src="assets/img/liqueur-bottles.webp" alt="Liqueur bottles and a jigger on the grass bar counter" loading="lazy"></a>
@@ -456,6 +463,7 @@
       </fieldset>
       <label>Anything else?<textarea name="notes" rows="3" placeholder="Theme, timings, drinks you're supplying…"></textarea></label>
       <p class="form-err" id="formErr" role="alert" hidden>Please fill in your name, phone number, date, event type and venue.</p>
+      <p class="form-ok" id="formOk" role="status" hidden>WhatsApp has opened with your details – just tap send and we'll reply with prices.</p>
       <button class="btn btn-wine btn-block" type="submit">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#i-wa"/></svg> Send on WhatsApp
       </button>
